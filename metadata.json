@@ -1,0 +1,10 @@
+{
+  "name": "Remix الميزان POS — نظام كاشير السوبر ماركت والمخزون",
+  "description": "نظام نقاط بيع متكامل للسوبر ماركت يدعم مسح الباركود بالكاميرا وقارئ الباركود، إدارة المخزون والتنبيهات، وإصدار الفواتير الضريبية الإلكترونية برمز QR.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

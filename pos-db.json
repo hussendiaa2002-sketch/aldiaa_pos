@@ -1,0 +1,41 @@
+{
+  "products": [],
+  "invoices": [],
+  "debts": [],
+  "movements": [],
+  "settings": {
+    "storeName": "متجري",
+    "branchName": "الفرع الرئيسي",
+    "vatNumber": "",
+    "commercialReg": "",
+    "address": "",
+    "phone": "",
+    "currency": "د.ع",
+    "vatRate": 0,
+    "pricesIncludeVat": false,
+    "cashierName": "الكاشير الرئيسي",
+    "receiptFooter": "شكراً لتسوقكم معنا"
+  },
+  "users": [
+    {
+      "id": "usr-mgr-1795734469678",
+      "username": "hussein",
+      "displayName": "حسين",
+      "role": "manager",
+      "active": true,
+      "permissions": {
+        "canApplyDiscount": true,
+        "canCreateDebt": true,
+        "canViewInvoices": true,
+        "canRefund": true,
+        "canViewInventory": true,
+        "canViewDebts": true,
+        "canCollectDebt": true
+      },
+      "passwordHash": "4a6463e18938aea860b751416a73b3b4:62e6f560e51e0761151f86322560195a89fb39fd30156091d41a748009ed0a13717dabcfbf677ac762239b5d61be309fa68f5af19cdf84deb3ed3c18a48ab269",
+      "tokenVersion": 1,
+      "createdAt": "2026-11-26T23:07:49.677Z",
+      "updatedAt": "2026-11-26T23:07:49.677Z"
+    }
+  ]
+}

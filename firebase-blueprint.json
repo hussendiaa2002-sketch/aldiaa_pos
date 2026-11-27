@@ -1,0 +1,564 @@
+{
+  "entities": {
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Store profile, tax configuration, and monotonic invoice sequence owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "branchName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "vatNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "commercialReg": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "vatRate": {
+          "type": "number"
+        },
+        "pricesIncludeVat": {
+          "type": "boolean"
+        },
+        "cashierName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "receiptFooter": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "invoiceSeq": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "storeName",
+        "currency",
+        "vatRate",
+        "pricesIncludeVat",
+        "invoiceSeq",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffAccount": {
+      "title": "StaffAccount",
+      "description": "Manager or Cashier terminal account with salted PBKDF2 passcode hash and granular cashier permissions.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_.\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["manager", "cashier"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "passwordHash": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 256
+        },
+        "permissions": {
+          "type": "object"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "username",
+        "displayName",
+        "role",
+        "active",
+        "passwordHash",
+        "permissions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductItem": {
+      "title": "ProductItem",
+      "description": "Supermarket inventory product record with barcode, cost, retail price, and stock level.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "barcode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["حبة", "كجم", "كرتون", "عبوة", "ربطة", "لتر"]
+        },
+        "costPrice": {
+          "type": "number"
+        },
+        "price": {
+          "type": "number"
+        },
+        "stock": {
+          "type": "number"
+        },
+        "minStock": {
+          "type": "number"
+        },
+        "taxExempt": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "barcode",
+        "name",
+        "category",
+        "unit",
+        "costPrice",
+        "price",
+        "stock",
+        "minStock",
+        "taxExempt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TaxInvoiceDoc": {
+      "title": "TaxInvoiceDoc",
+      "description": "Completed or refunded POS invoice with bounded line items and payment breakdown.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "type": {
+          "type": "string",
+          "enum": ["simplified", "standard"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "refunded"]
+        },
+        "cashierName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "cashierId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "cashierRole": {
+          "type": "string",
+          "enum": ["manager", "cashier"]
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "customerVatNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotalBeforeTax": {
+          "type": "number"
+        },
+        "discountTotal": {
+          "type": "number"
+        },
+        "taxableAmount": {
+          "type": "number"
+        },
+        "exemptAmount": {
+          "type": "number"
+        },
+        "vatRate": {
+          "type": "number"
+        },
+        "vatAmount": {
+          "type": "number"
+        },
+        "grandTotal": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "card", "split", "debt"]
+        },
+        "cashPaid": {
+          "type": "number"
+        },
+        "cardPaid": {
+          "type": "number"
+        },
+        "changeDue": {
+          "type": "number"
+        },
+        "debtDueDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "debtPaidAmount": {
+          "type": "number"
+        },
+        "debtRemaining": {
+          "type": "number"
+        },
+        "qrCodeData": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "refundedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "refundReason": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "refundedBy": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "invoiceNumber",
+        "type",
+        "status",
+        "cashierName",
+        "items",
+        "subtotalBeforeTax",
+        "discountTotal",
+        "taxableAmount",
+        "exemptAmount",
+        "vatRate",
+        "vatAmount",
+        "grandTotal",
+        "paymentMethod",
+        "cashPaid",
+        "cardPaid",
+        "changeDue",
+        "qrCodeData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DebtRecordDoc": {
+      "title": "DebtRecordDoc",
+      "description": "Customer credit/debt ledger record linked to an invoice or created manually.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "invoiceId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "remainingAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "partial", "paid", "cancelled"]
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "payments": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "invoiceId",
+        "invoiceNumber",
+        "customerName",
+        "totalAmount",
+        "paidAmount",
+        "remainingAmount",
+        "status",
+        "payments",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StockMovementDoc": {
+      "title": "StockMovementDoc",
+      "description": "Immutable stock movement audit trail entry.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "barcode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "delta": {
+          "type": "number"
+        },
+        "previousStock": {
+          "type": "number"
+        },
+        "newStock": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "productId",
+        "productName",
+        "barcode",
+        "delta",
+        "previousStock",
+        "newStock",
+        "reason",
+        "createdAt"
+      ]
+    },
+    "HeldCartDoc": {
+      "title": "HeldCartDoc",
+      "description": "Suspended POS cart persisted across page reloads and app updates.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "items": {
+          "type": "array"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "label",
+        "items",
+        "discountAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Store profile and tax settings owned by storeId (user UID)."
+    },
+    "/stores/{storeId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffAccount" },
+      "description": "Manager and Cashier accounts belonging to the store."
+    },
+    "/stores/{storeId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductItem" },
+      "description": "Inventory products for the store."
+    },
+    "/stores/{storeId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/TaxInvoiceDoc" },
+      "description": "Sales invoices for the store."
+    },
+    "/stores/{storeId}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtRecordDoc" },
+      "description": "Customer debt records and payment histories."
+    },
+    "/stores/{storeId}/movements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovementDoc" },
+      "description": "Stock movement audit log."
+    },
+    "/stores/{storeId}/heldCarts/{cartId}": {
+      "schema": { "$ref": "#/entities/HeldCartDoc" },
+      "description": "Suspended POS carts."
+    }
+  }
+}
